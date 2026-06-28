@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classroom And Colors Vocabulary</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom Keyframe Animations */
+    @keyframes custom-super-jump {
+      0%, 100% { transform: translateY(0) scaleX(1); }
+      30% { transform: translateY(12px) scaleX(1.2) scaleY(0.75); }
+      50% { transform: translateY(-45px) scaleX(0.85) scaleY(1.25); }
+      80% { transform: translateY(-4px) scaleX(1.05) scaleY(0.95); }
+    }
+    .anim-jump-custom { 
+      animation: custom-super-jump 1.0s ease-in-out; 
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-sky-100 text-slate-800 flex flex-col font-sans select-none overflow-x-hidden relative pb-10">
+
+  <!-- Background Clouds -->
+  <div class="absolute top-16 left-4 w-32 h-10 bg-white/40 rounded-full blur-md pointer-events-none animate-pulse"></div>
+  <div class="absolute top-24 right-10 w-44 h-12 bg-white/35 rounded-full blur-lg pointer-events-none animate-pulse" style="animation-duration: 4s;"></div>
+
+  <!-- Main School Header Panel -->
+  <header class="bg-yellow-400 border-b-8 border-yellow-500 mx-4 mt-4 rounded-3xl px-6 py-4 flex flex-wrap justify-between items-center gap-4 shadow-xl z-10 relative">
+    <div class="flex items-center gap-3">
+      <button id="btn-home-hub" class="bg-rose-500 text-white p-3 rounded-2xl shadow-[0_4px_0_0_#be123c] font-black text-xl hover:translate-y-[-2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center gap-2 border-2 border-white">
+        🏠 HOME HUB
+      </button>
+      <div>
+        <h1 class="text-xl font-black text-amber-950">Classroom And Colors Vocabulary</h1>
+        <p class="text-xs text-amber-900 font-bold">Interactive Learning Adventures!</p>
+      </div>
+    </div>
+
+    <!-- Mode Badge & Score Counter -->
+    <div id="mode-status-container" class="hidden flex items-center gap-4 bg-white/95 px-4 py-2 rounded-2xl border-4 border-yellow-200 shadow-inner">
+      <span id="mode-title-text" class="text-sm font-black text-indigo-600">🎒 School Supplies Tour</span>
+      <div class="h-6 w-0.5 bg-yellow-200"></div>
+      <div class="flex items-center gap-1.5 font-bold text-amber-950">
+        <span class="text-lg">⭐</span>
+        <span id="score-text">0 Stars</span>
+      </div>
+    </div>
+
+    <!-- Audio Settings -->
+    <div class="flex items-center gap-2">
+      <button id="btn-mute" class="p-3 rounded-2xl border-b-4 border-rose-700 bg-rose-500 text-white hover:bg-rose-400 active:border-b-0 active:translate-y-1 transition-all">
+        <!-- Volume2 Icon -->
+        <svg id="icon-volume-on" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        <svg id="icon-volume-muted" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Game Container -->
+  <main class="flex-1 flex flex-col p-4 md:p-6 gap-6 max-w-7xl mx-auto w-full z-10">
+
+    <!-- === HUB / MAIN MENU === -->
+    <section id="screen-hub" class="text-center max-w-4xl mx-auto mt-6">
+      <h2 class="text-4xl md:text-6xl font-black text-rose-500 mb-2 drop-shadow-sm animate-bounce">
+        Classroom And Colors Vocabulary 🏫
+      </h2>
+      <p class="text-lg font-bold text-slate-600 mb-10 max-w-xl mx-auto leading-relaxed">
+        Step inside and choose a game mode below! Let's start learning and laughing!
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+        <!-- Mode 1 Card -->
+        <div class="bg-white border-8 border-indigo-200 rounded-[36px] p-8 shadow-xl hover:scale-105 transition-all flex flex-col justify-between">
+          <div>
+            <div class="text-8xl mb-4">🎒</div>
+            <h3 class="text-3xl font-black text-indigo-950 mb-2">1. School Supplies</h3>
+            <p class="text-slate-500 font-bold text-sm leading-relaxed mb-6">
+              See beautiful 3D-styled items one by one! Listen to their names, make them jump with bubble pop sounds, and go on to the next!
+            </p>
+          </div>
+          <button id="btn-start-supplies" class="bg-indigo-500 hover:bg-indigo-400 text-white py-4 px-6 rounded-2xl font-black text-xl border-b-4 border-indigo-700 active:translate-y-1 active:translate-y-0 transition-all flex items-center justify-center gap-2 shadow-lg">
+            Let's Explore!
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+        </div>
+
+        <!-- Mode 2 Card -->
+        <div class="bg-white border-8 border-rose-200 rounded-[36px] p-8 shadow-xl hover:scale-105 transition-all flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-3 right-3 bg-rose-500 text-white text-xs font-black uppercase px-3 py-1 rounded-full animate-pulse">
+            FUN!
+          </div>
+          <div>
+            <div class="text-8xl mb-4">🌈</div>
+            <h3 class="text-3xl font-black text-rose-950 mb-2">2. Color Lab</h3>
+            <p class="text-slate-500 font-bold text-sm leading-relaxed mb-6">
+              Press giant paint jars to hear color names, then see cute matching fruits, clothing, and animals one by one!
+            </p>
+          </div>
+          <button id="btn-start-colors" class="bg-rose-500 hover:bg-rose-400 text-white py-4 px-6 rounded-2xl font-black text-xl border-b-4 border-rose-700 active:translate-y-1 active:translate-y-0 transition-all flex items-center justify-center gap-2 shadow-lg">
+            Explore Colors!
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 14.7255 3.09032 17.1962 4.85857 19C5.01412 18.0414 5.8454 17.3113 6.85857 17.3113H7.85857C8.96314 17.3113 9.85857 16.4158 9.85857 15.3113V14.3113C9.85857 13.2067 10.754 12.3113 11.8586 12.3113H13.8586C14.9631 12.3113 15.8586 11.4158 15.8586 10.3113V8.31126C15.8586 7.20669 16.754 6.31126 17.8586 6.31126H18.2325C17.1121 4.31683 14.8085 3 12.1414 3C7.25154 3 3.2514 6.81799 3.01185 11.6441C2.36195 11.8488 2 12.4384 2 13.1113C2 14.1113 2.8 15.1113 3.8 15.1113H5.8C6.90457 15.1113 7.8 16.0067 7.8 17.1113V18.1113C7.8 19.2158 6.90457 20.1113 5.8 20.1113H5.21566C7.24151 21.3195 9.57144 22 12.1414 22H12Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- === MODE 1: SCHOOL SUPPLIES TOUR === -->
+    <section id="screen-supplies" class="hidden flex flex-col gap-6 max-w-xl mx-auto w-full">
+      <div class="bg-white border-8 border-indigo-200 rounded-[40px] p-6 shadow-2xl flex flex-col items-center">
+        
+        <!-- Progress Info -->
+        <div class="w-full flex justify-between items-center mb-4 px-2">
+          <span id="supply-progress-tag" class="text-xs font-extrabold text-indigo-500 bg-indigo-50 px-3 py-1 rounded-full">
+            Item 1 of 14
+          </span>
+          <span class="text-xs font-extrabold text-amber-500 flex items-center gap-1">
+            ⭐ +10 stars on next!
+          </span>
+        </div>
+
+        <!-- 3D Vector SVG Container -->
+        <div id="supply-illustration-box" class="bg-slate-50 border-4 border-slate-100 rounded-[28px] w-full aspect-square flex items-center justify-center p-6 relative overflow-hidden group">
+          <div id="supply-bg-glow" class="absolute inset-0 opacity-10"></div>
+          <!-- SVG injected dynamically -->
+          <div id="supply-svg-holder"></div>
+        </div>
+
+        <!-- Name tags -->
+        <div class="text-center mt-6 mb-8">
+          <h4 id="supply-name-heading" class="text-3xl font-black text-indigo-950 tracking-tight">Pencil</h4>
+          <p id="supply-clue-para" class="text-sm font-bold text-slate-400 mt-1 max-w-xs">Writes yellow lines!</p>
+        </div>
+
+        <!-- Three Dynamic Interactive Buttons -->
+        <div class="grid grid-cols-3 gap-3 w-full">
+          <!-- Button 1: Listen Again -->
+          <button id="btn-supply-listen" class="bg-sky-400 hover:bg-sky-300 border-b-8 border-sky-600 text-sky-950 font-black py-4 px-2 rounded-2xl text-xs sm:text-sm flex flex-col items-center justify-center gap-1 hover:translate-y-[-2px] active:translate-y-[4px] active:border-b-0 transition-all shadow-md">
+            <span class="text-2xl">🗣️</span>
+            <span>Listen Again</span>
+          </button>
+          <!-- Button 2: Animation -->
+          <button id="btn-supply-animate" class="bg-yellow-400 hover:bg-yellow-300 border-b-8 border-yellow-600 text-amber-950 font-black py-4 px-2 rounded-2xl text-xs sm:text-sm flex flex-col items-center justify-center gap-1 hover:translate-y-[-2px] active:translate-y-[4px] active:border-b-0 transition-all shadow-md">
+            <span class="text-2xl">✨</span>
+            <span>Animation</span>
+          </button>
+          <!-- Button 3: Next -->
+          <button id="btn-supply-next" class="bg-emerald-500 hover:bg-emerald-400 border-b-8 border-emerald-700 text-white font-black py-4 px-2 rounded-2xl text-xs sm:text-sm flex flex-col items-center justify-center gap-1 hover:translate-y-[-2px] active:translate-y-[4px] active:border-b-0 transition-all shadow-md">
+            <span class="text-2xl">➡️</span>
+            <span>Next</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Back to Menu button -->
+      <div class="text-center">
+        <button class="btn-to-hub bg-slate-300 hover:bg-slate-200 text-slate-700 font-black px-6 py-3 rounded-2xl text-sm shadow">
+          ← Back to Menu Hub
+        </button>
+      </div>
+    </section>
+
+    <!-- === MODE 2: COLORS RAINBOW LAB === -->
+    <section id="screen-colors" class="hidden flex flex-col gap-6 max-w-3xl mx-auto w-full">
+      <!-- Headline Card -->
+      <div class="bg-gradient-to-r from-rose-400 via-amber-400 to-sky-400 rounded-[32px] p-6 text-center text-slate-900 border-b-8 border-amber-600/50 shadow-xl">
+        <h2 class="text-3xl md:text-4xl font-black text-white drop-shadow-md">
+          Color Rainbow Lab! 🌈🧪
+        </h2>
+        <p class="text-slate-900 font-extrabold text-sm mt-2">
+          Press a jar of paint to hear its name, then use the buttons to listen to color or object names!
+        </p>
+      </div>
+
+      <!-- Giant Jar selection row -->
+      <div id="paint-jars-container" class="grid grid-cols-4 md:grid-cols-8 gap-2 bg-white p-4 rounded-[28px] shadow-lg border-4 border-slate-100">
+        <!-- Paint Jar Buttons injected via JS -->
+      </div>
+
+      <!-- Display Cabinet for Active Color Object -->
+      <div class="bg-white border-8 border-rose-200 rounded-[40px] p-6 shadow-2xl flex flex-col items-center">
+        <span id="selected-color-tag" class="text-xs font-black uppercase text-rose-500 bg-rose-50 px-4 py-1.5 rounded-full inline-block mb-4">
+          Selected Color: Red
+        </span>
+
+        <!-- Object Picture Display Box -->
+        <div id="color-viewer-box" class="bg-slate-50 border-4 border-slate-100 rounded-[28px] w-full aspect-[16/10] flex flex-col items-center justify-center p-6 relative overflow-hidden">
+          <div id="color-viewer-bg" class="absolute inset-0 opacity-15"></div>
+          
+          <!-- Vector / Emoji Frame -->
+          <div id="color-object-visual-holder" class="z-10 flex items-center justify-center min-h-[180px] w-full animate-bounce">
+            <!-- Dynamic Vector or Emoji representation -->
+          </div>
+
+          <div class="z-10 text-center px-4 mt-2">
+            <h4 id="color-object-name" class="text-2xl font-black text-slate-800">Apple</h4>
+            <p id="color-object-desc" class="text-xs text-slate-500 font-bold mt-1">A sweet red fruit!</p>
+          </div>
+        </div>
+
+        <!-- Three Dynamic Controls for Colors -->
+        <div class="grid grid-cols-3 gap-3 w-full mt-6">
+          <!-- Button 1: Listen Again (Color only) -->
+          <button id="btn-color-listen" class="bg-sky-400 hover:bg-sky-300 border-b-8 border-sky-600 text-sky-950 font-black py-4 rounded-2xl text-xs sm:text-sm flex flex-col items-center justify-center gap-1 hover:translate-y-[-2px] active:translate-y-[4px] active:border-b-0 transition-all shadow-md">
+            <span class="text-2xl">🗣️</span>
+            <span>Listen Again</span>
+          </button>
+          <!-- Button 2: Object (Object only) -->
+          <button id="btn-color-object-speak" class="bg-yellow-400 hover:bg-yellow-300 border-b-8 border-yellow-600 text-amber-950 font-black py-4 rounded-2xl text-xs sm:text-sm flex flex-col items-center justify-center gap-1 hover:translate-y-[-2px] active:translate-y-[4px] active:border-b-0 transition-all shadow-md">
+            <span class="text-2xl">🧸</span>
+            <span>Object</span>
+          </button>
+          <!-- Button 3: Next -->
+          <button id="btn-color-next" class="bg-rose-500 hover:bg-rose-400 border-b-8 border-rose-700 text-white font-black py-4 rounded-2xl text-xs sm:text-sm flex flex-col items-center justify-center gap-1 hover:translate-y-[-2px] active:translate-y-[4px] active:border-b-0 transition-all shadow-md">
+            <span class="text-2xl">➡️</span>
+            <span>Next</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Back to Menu button -->
+      <div class="text-center">
+        <button class="btn-to-hub bg-slate-300 hover:bg-slate-200 text-slate-700 font-black px-6 py-3 rounded-2xl text-sm shadow">
+          ← Back to Menu Hub
+        </button>
+      </div>
+    </section>
+
+    <!-- === GAME FINISHED CONGRATS SCREEN === -->
+    <section id="screen-finished" class="hidden flex-1 bg-white rounded-[40px] border-8 border-emerald-400 p-8 flex flex-col justify-center items-center text-center shadow-2xl relative overflow-hidden my-auto max-w-2xl mx-auto transform hover:rotate-[-0.5deg]">
+      <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+      
+      <div class="text-9xl mb-6 animate-bounce">🏆</div>
+      <h1 class="text-4xl md:text-5xl font-black text-emerald-600 mb-4 tracking-tight">
+        School Champion!
+      </h1>
+      <p class="text-slate-600 font-bold text-lg mb-8 max-w-md">
+        Congratulations! You went through all the supplies and learned so many school objects! You are a brilliant superstar! ⭐
+      </p>
+
+      <div class="bg-yellow-100 border-4 border-yellow-300 rounded-3xl px-8 py-5 mb-8 flex flex-col justify-center items-center shadow-inner">
+        <span class="text-slate-500 text-xs uppercase font-black tracking-widest mb-1">Total Score Earned</span>
+        <span id="final-stars-text" class="text-4xl font-black text-yellow-600">✨ 0 Stars ✨</span>
+      </div>
+
+      <div class="flex gap-4">
+        <button class="btn-to-hub bg-sky-400 hover:bg-sky-300 text-sky-950 px-8 py-4.5 rounded-3xl text-lg font-black shadow-[0_6px_0_0_#0284c7] hover:translate-y-[-2px] active:translate-y-[4px] active:shadow-none transition-all duration-150 flex items-center gap-2 border-4 border-white">
+          Go to Hub 🏠
+        </button>
+        <button id="btn-replay" class="bg-emerald-400 hover:bg-emerald-300 text-emerald-950 px-8 py-4.5 rounded-3xl text-lg font-black shadow-[0_6px_0_0_#059669] hover:translate-y-[-2px] active:translate-y-[4px] active:shadow-none transition-all duration-150 flex items-center gap-2 border-4 border-white">
+          Play Again!
+          <!-- RotateCcw Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 text-xs font-black text-sky-800 border-t-4 border-dashed border-sky-300/50 mt-10">
+    🎈 Created with love for young curious minds! ☀️ Classroom And Colors Vocabulary
+  </footer>
+
+  <!-- Web Game Controller Script -->
+  <script>
+    // --- STATE MANAGEMENT ---
+    let gameState = 'hub';
+    let score = 0;
+    let supplyIndex = 0;
+    let selectedExplorerColor = 'Red';
+    let colorItemIndex = 0;
+    let soundEnabled = true;
+
+    // --- SOUND EFFECTS (Web Audio API pop) ---
+    function playPopSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(780, ctx.currentTime + 0.08);
+        
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.12);
+        
+        osc.start();
+        osc.stop(ctx.currentTime + 0.12);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // --- SPEECH SYNTHESIS ENGINE ---
+    function speakText(text) {
+      if (!soundEnabled) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      
+      const voices = window.speechSynthesis.getVoices();
+      const kidVoice = voices.find(v => v.lang.startsWith('en') && v.name.includes('Google')) || voices.find(v => v.lang.startsWith('en'));
+      if (kidVoice) utterance.voice = kidVoice;
+
+      utterance.rate = 0.82; 
+      utterance.pitch = 1.30; 
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Ensure voices are fully loaded
+    window.speechSynthesis.onvoiceschanged = () => {};
+
+    // --- VECTOR SVG DICTIONARY ---
+    const VOCABULARY = [
+      { 
+        id: 'pencil', 
+        name: 'Pencil', 
+        colorHex: '#FBBF24', 
+        pronunciation: 'Pencil', 
+        clue: 'Writes yellow lines and has a cute pink eraser!',
+        svg: `
+          <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="pencilWood" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FBBF24" />
+                <stop offset="50%" stop-color="#FCD34D" />
+                <stop offset="100%" stop-color="#D97706" />
+              </linearGradient>
+              <linearGradient id="pencilLead" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4B5563" />
+                <stop offset="100%" stop-color="#111827" />
+              </linearGradient>
+              <linearGradient id="eraserPink" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FB7185" />
+                <stop offset="100%" stop-color="#FDA4AF" />
+              </linearGradient>
+            </defs>
+            <path d="M42,20 L58,20 L58,68 L42,68 Z" fill="url(#pencilWood)" stroke="#1E293B" stroke-width="2.5" />
+            <line x1="47" y1="20" x2="47" y2="68" stroke="#D97706" stroke-width="1" />
+            <line x1="53" y1="20" x2="53" y2="68" stroke="#D97706" stroke-width="1" />
+            <polygon points="42,68 50,84 58,68" fill="#FDE68A" stroke="#1E293B" stroke-width="2.5" />
+            <polygon points="47,78 50,84 53,78" fill="url(#pencilLead)" stroke="#1E293B" stroke-width="1.5" />
+            <rect x="42" y="14" width="16" height="6" fill="#94A3B8" stroke="#1E293B" stroke-width="2" />
+            <line x1="42" y1="17" x2="58" y2="17" stroke="#E2E8F0" stroke-width="1.5" />
+            <path d="M42,14 L42,6 C42,4 46,2 50,2 C54,2 58,4 58,6 L58,14 Z" fill="url(#eraserPink)" stroke="#1E293B" stroke-width="2.5" />
+            <path d="M45,24 L45,64" stroke="#FFF" stroke-width="1.5" opacity="0.4" stroke-linecap="round" />
+          </svg>`
+      },
+      { 
+        id: 'pen', 
+        name: 'Pen', 
+        colorHex: '#3B82F6', 
+        pronunciation: 'Pen', 
+        clue: 'Writes in beautiful permanent blue ink!',
+        svg: `
+          <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="penBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2563EB" />
+                <stop offset="50%" stop-color="#3B82F6" />
+                <stop offset="100%" stop-color="#1D4ED8" />
+              </linearGradient>
+              <linearGradient id="metalClip" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#CBD5E1" />
+                <stop offset="100%" stop-color="#64748B" />
+              </linearGradient>
+            </defs>
+            <rect x="42" y="15" width="16" height="58" rx="8" fill="url(#penBody)" stroke="#1E293B" stroke-width="2.5" />
+            <rect x="42" y="52" width="16" height="12" fill="#1D4ED8" rx="2" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="42" y1="56" x2="58" y2="56" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="42" y1="60" x2="58" y2="60" stroke="#1E293B" stroke-width="1.5" />
+            <path d="M44,73 L46,86 L54,86 L56,73 Z" fill="url(#metalClip)" stroke="#1E293B" stroke-width="2" />
+            <path d="M49,86 L50,90 L51,86 Z" fill="#1E293B" stroke="#1E293B" stroke-width="1" />
+            <path d="M50,22 L58,22 C61,22 62,25 61,28 L59,48 C58,51 56,51 55,48 Z" fill="url(#metalClip)" stroke="#1E293B" stroke-width="2" />
+            <ellipse cx="50" cy="15" rx="8" ry="3" fill="#1D4ED8" stroke="#1E293B" stroke-width="2" />
+            <circle cx="46" cy="30" r="1.5" fill="#FFF" opacity="0.6" />
+          </svg>`
+      },
+      { 
+        id: 'eraser', 
+        name: 'Eraser', 
+        colorHex: '#EC4899', 
+        pronunciation: 'Eraser', 
+        clue: 'Wipes away mistakes with its soft pink and blue rubber!',
+        svg: `
+          <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="pinkWedge" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FDA4AF" />
+                <stop offset="50%" stop-color="#F43F5E" />
+                <stop offset="100%" stop-color="#BE123C" />
+              </linearGradient>
+              <linearGradient id="eraserSleeve" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3B82F6" />
+                <stop offset="100%" stop-color="#1D4ED8" />
+              </linearGradient>
+            </defs>
+            <polygon points="12,62 44,30 44,48 12,80" fill="#E11D48" stroke="#1E293B" stroke-width="2.5" />
+            <polygon points="44,30 88,30 56,62 12,62" fill="url(#pinkWedge)" stroke="#1E293B" stroke-width="2.5" />
+            <polygon points="88,30 88,48 56,80 56,62" fill="#E11D48" stroke="#1E293B" stroke-width="2.5" />
+            <polygon points="32,62 70,62 70,47 32,47" fill="url(#eraserSleeve)" stroke="#1E293B" stroke-width="2.5" opacity="0.95" />
+            <polygon points="70,62 88,44 88,32 70,47" fill="#1E40AF" stroke="#1E293B" stroke-width="2.5" opacity="0.95" />
+            <text x="51" y="56" fill="#FFFFFF" fontSize="7.5" font-weight="900" text-anchor="middle" transform="rotate(-3 51 56)">ERASER</text>
+            <path d="M15,60 L41,33" stroke="#FFF" stroke-width="2" opacity="0.55" stroke-linecap="round" />
+          </svg>`
+      },
+      { 
+        id: 'backpack', 
+        name: 'Backpack', 
+        colorHex: '#EF4444', 
+        pronunciation: 'Backpack', 
+        clue: 'Has a shiny yellow zipper and lots of room inside!',
+        svg: `
+          <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="bagRed" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#EF4444" />
+                <stop offset="100%" stop-color="#991B1B" />
+              </linearGradient>
+              <linearGradient id="bagPocket" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F87171" />
+                <stop offset="100%" stop-color="#DC2626" />
+              </linearGradient>
+            </defs>
+            <path d="M38,28 C38,12 62,12 62,28" fill="none" stroke="#7F1D1D" stroke-width="5" stroke-linecap="round" />
+            <path d="M41,28 C41,16 59,16 59,28" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="22" y="28" width="56" height="58" rx="18" fill="url(#bagRed)" stroke="#1E293B" stroke-width="3" />
+            <rect x="15" y="48" width="8" height="20" rx="3" fill="#3B82F6" stroke="#1E293B" stroke-width="2" />
+            <line x1="15" y1="54" x2="23" y2="54" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="15" y1="60" x2="23" y2="60" stroke="#1E293B" stroke-width="1.5" />
+            <rect x="30" y="52" width="40" height="26" rx="10" fill="url(#bagPocket)" stroke="#1E293B" stroke-width="3" />
+            <path d="M30,58 L70,58" stroke="#FBBF24" stroke-width="2" stroke-dasharray="3 2" />
+            <circle cx="34" cy="58" r="3" fill="#FBBF24" stroke="#1E293B" stroke-width="1" />
+            <path d="M22,44 C35,42 65,42 78,44" fill="none" stroke="#7F1D1D" stroke-width="2" />
+            <polygon points="60,38 62,41 65,41 63,43 64,46 60,44 56,46 57,43 55,41 58,41" fill="#FBBF24" stroke="#D97706" stroke-width="1" />
+          </svg>`
+      },
+      { 
+        id: 'clock', 
+        name: 'Clock', 
+        colorHex: '#EC4899', 
+        pronunciation: 'Clock', 
+        clue: 'Has blushing pink cheeks and a smiling face!',
+        svg: `
+          <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="clockFace" cx="50%" cy="50%" r="50%">
+                <stop offset="70%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#F1F5F9" />
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="42" fill="#EC4899" stroke="#1E293B" stroke-width="3.5" />
+            <circle cx="50" cy="50" r="38" fill="url(#clockFace)" stroke="#1E293B" stroke-width="2.5" />
+            <circle cx="50" cy="18" r="2.5" fill="#1E293B" />
+            <circle cx="50" cy="82" r="2.5" fill="#1E293B" />
+            <circle cx="18" cy="50" r="2.5" fill="#1E293B" />
+            <circle cx="82" cy="50" r="2.5" fill="#1E293B" />
+            <circle cx="38" cy="42" r="3" fill="#1E293B" />
+            <circle cx="62" cy="42" r="3" fill="#1E293B" />
+            <circle cx="34" cy="48" r="4" fill="#F43F5E" opacity="0.4" />
+            <circle cx="66" cy="48" r="4" fill="#F43F5E" opacity="0.4" />
+            <path d="M45,54 Q50,60 55,54" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="50" y1="50" x2="50" y2="26" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" />
+            <line x1="50" y1="50" x2="66" y2="50" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="50" cy="50" r="4.5" fill="#EC4899" stroke="#1E293B" stroke-width="1.5" />
+          </svg>`
+      },
+      { 
+        id: 'crayons', 
+        name: 'Crayons', 
+        colorHex: '#EF4444', 
+        pronunciation: 'Crayons', 
+        clue: 'A beautiful cardboard box full of colorful drawing crayons!',
+        svg: `
+          <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="crayonBox" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#F59E0B" />
+                <stop offset="100%" stop-color="#D97706" />
+              </linearGradient>
+            </defs>
+            <path d="M30,35 L30,16 C30,12 34,12 34,16 L34,35" fill="#EF4444" stroke="#1E293B" stroke-width="2" />
+            <path d="M42,35 L42,12 C42,8 46,8 46,12 L46,35" fill="#3B82F6" stroke="#1E293B" stroke-width="2" />
+            <path d="M54,35 L54,10 C54,6 58,6 58,10 L58,35" fill="#10B981" stroke="#1E293B" stroke-width="2" />
+            <path d="M66,35 L66,16 C66,12 70,12 70,16 L70,35" fill="#8B5CF6" stroke="#1E293B" stroke-width="2" />
+            <rect x="24" y="32" width="52" height="54" rx="8" fill="url(#crayonBox)" stroke="#1E293B" stroke-width="3" />
+            <path d="M24,44 C34,40 66,40 76,44 L76,62 C66,58 34,58 24,62 Z" fill="#10B981" stroke="#1E293B" stroke-width="2" />
+            <text x="50" y="54" fill="#FFFFFF" fontSize="9" font-weight="900" textAnchor="middle" letter-spacing="1">CRAYONS</text>
+            <circle cx="50" cy="72" r="5" fill="#EF4444" stroke="#1E293B" stroke-width="1.5" />
+            <circle cx="50" cy="72" r="2" fill="#FFF" opacity="0.6" />
+          </svg>`
+      },
+      { 
+        id: 'desk', 
+        name: 'Desk', 
+        colorHex: '#B45309', 
+        pronunciation: 'Desk', 
+        clue: 'Our heavy wooden desk with strong metal legs.',
+        svg: `
+          <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="woodTable" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#D97706" />
+                <stop offset="100%" stop-color="#78350F" />
+              </linearGradient>
+              <linearGradient id="deskLegs" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#64748B" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="50" cy="85" rx="36" ry="6" fill="#000000" opacity="0.15" />
+            <rect x="22" y="46" width="6" height="38" fill="url(#deskLegs)" stroke="#1E293B" stroke-width="2" />
+            <rect x="72" y="46" width="6" height="38" fill="url(#deskLegs)" stroke="#1E293B" stroke-width="2" />
+            <rect x="28" y="58" width="44" height="4" fill="#334155" stroke="#1E293B" stroke-width="1.5" />
+            <rect x="12" y="32" width="76" height="15" rx="5" fill="url(#woodTable)" stroke="#1E293B" stroke-width="3" />
+            <line x1="12" y1="36" x2="88" y2="36" stroke="#FBBF24" stroke-width="2" opacity="0.4" />
+            <rect x="35" y="27" width="12" height="3" fill="#EF4444" rx="1" transform="rotate(-10 35 27)" />
+          </svg>`
+      },
+      { 
+        id: 'ruler', 
+        name: 'Ruler', 
+        colorHex: '#F97316', 
+        pronunciation: 'Ruler', 
+        clue: 'Draw completely straight lines and measure things!',
+        svg: `
+          <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="rulerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#F97316" />
+                <stop offset="50%" stop-color="#FB923C" />
+                <stop offset="100%" stop-color="#EA580C" />
+              </linearGradient>
+            </defs>
+            <rect x="8" y="38" width="84" height="24" rx="4" fill="url(#rulerGrad)" stroke="#1E293B" stroke-width="3" />
+            <line x1="16" y1="38" x2="16" y2="48" stroke="#1E293B" stroke-width="2.5" />
+            <line x1="24" y1="38" x2="24" y2="44" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="32" y1="38" x2="32" y2="44" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="40" y1="38" x2="40" y2="48" stroke="#1E293B" stroke-width="2.5" />
+            <line x1="48" y1="38" x2="48" y2="44" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="56" y1="38" x2="56" y2="44" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="64" y1="38" x2="64" y2="48" stroke="#1E293B" stroke-width="2.5" />
+            <line x1="72" y1="38" x2="72" y2="44" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="80" y1="38" x2="80" y2="44" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="88" y1="38" x2="88" y2="48" stroke="#1E293B" stroke-width="2.5" />
+            <text x="16" y="56" fill="#1E293B" fontSize="8" font-weight="900" text-anchor="middle">0</text>
+            <text x="40" y="56" fill="#1E293B" fontSize="8" font-weight="900" text-anchor="middle">1</text>
+            <text x="64" y="56" fill="#1E293B" fontSize="8" font-weight="900" text-anchor="middle">2</text>
+            <text x="88" y="56" fill="#1E293B" fontSize="8" font-weight="900" text-anchor="middle">3</text>
+            <rect x="10" y="40" width="80" height="2" fill="#FFF" opacity="0.3" />
+          </svg>`
+      },
+      { 
+        id: 'window', 
+        name: 'Window', 
+        colorHex: '#38BDF8', 
+        pronunciation: 'Window', 
+        clue: 'Peep outside to see fluffy white clouds!',
+        svg: `
+          <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="skyGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#BAE6FD" />
+                <stop offset="100%" stop-color="#38BDF8" />
+              </linearGradient>
+            </defs>
+            <rect x="15" y="15" width="70" height="70" rx="8" fill="#78350F" stroke="#1E293B" stroke-width="3" />
+            <rect x="22" y="22" width="25" height="25" fill="url(#skyGlass)" stroke="#1E293B" stroke-width="2" />
+            <rect x="53" y="22" width="25" height="25" fill="url(#skyGlass)" stroke="#1E293B" stroke-width="2" />
+            <rect x="22" y="53" width="25" height="25" fill="url(#skyGlass)" stroke="#1E293B" stroke-width="2" />
+            <rect x="53" y="53" width="25" height="25" fill="url(#skyGlass)" stroke="#1E293B" stroke-width="2" />
+            <line x1="26" y1="26" x2="36" y2="36" stroke="#FFF" stroke-width="3" opacity="0.5" stroke-linecap="round" />
+            <line x1="57" y1="26" x2="67" y2="36" stroke="#FFF" stroke-width="3" opacity="0.5" stroke-linecap="round" />
+            <path d="M30,42 C30,39 34,37 38,38 C40,35 46,35 48,39 C51,39 53,41 52,44 C52,46 30,46 30,42 Z" fill="#FFF" opacity="0.75" />
+          </svg>`
+      },
+      { 
+        id: 'whiteboard', 
+        name: 'Whiteboard', 
+        colorHex: '#F8FAFC', 
+        pronunciation: 'Whiteboard', 
+        clue: 'A large dry-erase whiteboard for classroom drawing!',
+        svg: `
+          <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+            <rect x="10" y="22" width="80" height="56" rx="6" fill="#475569" stroke="#1E293B" stroke-width="3.5" />
+            <rect x="14" y="26" width="72" height="48" rx="3" fill="#F8FAFC" stroke="#1E293B" stroke-width="2" />
+            <circle cx="50" cy="48" r="10" fill="#FBBF24" stroke="#D97706" stroke-width="1.5" />
+            <line x1="50" y1="34" x2="50" y2="30" stroke="#D97706" stroke-width="1.5" />
+            <line x1="50" y1="62" x2="50" y2="66" stroke="#D97706" stroke-width="1.5" />
+            <line x1="36" y1="48" x2="32" y2="48" stroke="#D97706" stroke-width="1.5" />
+            <line x1="64" y1="48" x2="68" y2="48" stroke="#D97706" stroke-width="1.5" />
+            <circle cx="47" cy="46" r="1.2" fill="#1E293B" />
+            <circle cx="53" cy="46" r="1.2" fill="#1E293B" />
+            <path d="M48,51 Q50,54 52,51" fill="none" stroke="#E11D48" stroke-width="1.5" />
+            <rect x="42" y="71" width="16" height="3" fill="#2563EB" rx="1" />
+            <rect x="58" y="71" width="3" height="3" fill="#EF4444" rx="0.5" />
+          </svg>`
+      },
+      { 
+        id: 'chair', 
+        name: 'Chair', 
+        colorHex: '#8B5CF6', 
+        pronunciation: 'Chair', 
+        clue: 'Comfortable purple cushion with shiny steel legs.',
+        svg: `
+          <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="chairPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#A78BFA" />
+                <stop offset="100%" stop-color="#6D28D9" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="50" cy="85" rx="24" ry="5" fill="#00" opacity="0.12" />
+            <line x1="30" y1="52" x2="24" y2="84" stroke="#64748B" stroke-width="4" stroke-linecap="round" />
+            <line x1="70" y1="52" x2="76" y2="84" stroke="#64748B" stroke-width="4" stroke-linecap="round" />
+            <line x1="40" y1="52" x2="38" y2="80" stroke="#475569" stroke-width="3" opacity="0.7" />
+            <line x1="60" y1="52" x2="62" y2="80" stroke="#475569" stroke-width="3" opacity="0.7" />
+            <rect x="22" y="45" width="56" height="10" rx="4" fill="url(#chairPurple)" stroke="#1E293B" stroke-width="2.5" />
+            <rect x="28" y="16" width="44" height="24" rx="8" fill="url(#chairPurple)" stroke="#1E293B" stroke-width="2.5" />
+            <rect x="31" y="19" width="38" height="18" fill="none" stroke="#C4B5FD" stroke-width="1.5" rx="5" opacity="0.4" />
+          </svg>`
+      },
+      { 
+        id: 'colors', 
+        name: 'Colors', 
+        colorHex: '#10B981', 
+        pronunciation: 'Colors', 
+        clue: 'Green supply cup filled with bright, sharp colored pencils!',
+        svg: `
+          <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="cupGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#10B981" />
+                <stop offset="100%" stop-color="#047857" />
+              </linearGradient>
+            </defs>
+            <path d="M34,48 L34,18 L38,12 L42,18 L42,48" fill="#EF4444" stroke="#1E293B" stroke-width="2" />
+            <polygon points="34,18 38,12 42,18" fill="#FDE68A" />
+            <polygon points="37,14 38,12 39,14" fill="#EF4444" />
+            <path d="M46,48 L46,12 L50,6 L54,12 L54,48" fill="#3B82F6" stroke="#1E293B" stroke-width="2" />
+            <polygon points="46,12 50,6 54,12" fill="#FDE68A" />
+            <polygon points="49,8 50,6 51,8" fill="#3B82F6" />
+            <path d="M58,48 L58,22 L62,16 L66,22 L66,48" fill="#F59E0B" stroke="#1E293B" stroke-width="2" />
+            <polygon points="58,22 62,16 66,22" fill="#FDE68A" />
+            <polygon points="61,18 62,16 63,18" fill="#F59E0B" />
+            <rect x="28" y="46" width="44" height="42" rx="8" fill="url(#cupGreen)" stroke="#1E293B" stroke-width="3" />
+            <polygon points="50,58 52,62 57,62 53,65 55,69 50,67 45,69 47,65 43,62 48,62" fill="#FFF" opacity="0.85" />
+          </svg>`
+      },
+      { 
+        id: 'books', 
+        name: 'Books', 
+        colorHex: '#10B981', 
+        pronunciation: 'Books', 
+        clue: 'A solid stack of heavy reading storybooks!',
+        svg: `
+          <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="bookCoverGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#34D399" />
+                <stop offset="100%" stop-color="#059669" />
+              </linearGradient>
+              <linearGradient id="bookCoverRed" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F87171" />
+                <stop offset="100%" stop-color="#DC2626" />
+              </linearGradient>
+            </defs>
+            <rect x="18" y="58" width="64" height="18" rx="4" fill="url(#bookCoverGreen)" stroke="#1E293B" stroke-width="3" />
+            <rect x="20" y="62" width="56" height="10" fill="#FFF" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="24" y1="58" x2="24" y2="76" stroke="#1E293B" stroke-width="2" />
+            <rect x="24" y="40" width="52" height="18" rx="4" fill="url(#bookCoverRed)" stroke="#1E293B" stroke-width="3" />
+            <rect x="26" y="44" width="44" height="10" fill="#FFF" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="30" y1="40" x2="30" y2="58" stroke="#1E293B" stroke-width="2" />
+            <polygon points="50,45 51,48 54,48 52,50 53,53 50,51 47,53 48,50 46,48 49,48" fill="#FBBF24" />
+          </svg>`
+      },
+      { 
+        id: 'notebooks', 
+        name: 'Notebooks', 
+        colorHex: '#F97316', 
+        pronunciation: 'Notebooks', 
+        clue: 'A heavy orange spiral notebook for spelling exercises!',
+        svg: `
+          <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="notebookGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FB923C" />
+                <stop offset="100%" stop-color="#EA580C" />
+              </linearGradient>
+            </defs>
+            <rect x="26" y="16" width="54" height="68" rx="6" fill="url(#notebookGrad)" stroke="#1E293B" stroke-width="3" />
+            <rect x="38" y="32" width="30" height="22" rx="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="42" y1="38" x2="64" y2="38" stroke="#94A3B8" stroke-width="1.5" />
+            <line x1="42" y1="44" x2="64" y2="44" stroke="#94A3B8" stroke-width="1.5" />
+            <line x1="42" y1="50" x2="54" y2="50" stroke="#94A3B8" stroke-width="1.5" />
+            <path d="M22,24 C22,21 28,21 28,24" fill="none" stroke="#64748B" stroke-width="2.5" />
+            <path d="M22,36 C22,33 28,33 28,36" fill="none" stroke="#64748B" stroke-width="2.5" />
+            <path d="M22,48 C22,45 28,45 28,48" fill="none" stroke="#64748B" stroke-width="2.5" />
+            <path d="M22,60 C22,57 28,57 28,60" fill="none" stroke="#64748B" stroke-width="2.5" />
+            <path d="M22,72 C22,69 28,69 28,72" fill="none" stroke="#64748B" stroke-width="2.5" />
+            <rect x="29" y="18" width="2" height="64" fill="#FFF" opacity="0.3" />
+          </svg>`
+      }
+    ];
+
+    // --- COLORS CLASSIFIED DATABASE (Exactly 3 per color) ---
+    const COLOR_OBJECTS_DATABASE = {
+      Red: [
+        { name: 'Red Apple 🍎', description: 'A sweet red fruit that keeps the doctor away!', pronunciation: 'Apple' },
+        { name: 'Red Strawberry 🍓', description: 'A tiny, juicy red berry covered in seeds!', pronunciation: 'Strawberry' },
+        { name: 'Red Fire Truck 🚒', description: 'Beep beep! A big red truck rushing to save the day!', pronunciation: 'Fire Truck' }
+      ],
+      Blue: [
+        { name: 'Blue Blueberry 🫐', description: 'A small, round, yummy blue berry fruit.', pronunciation: 'Blueberry' },
+        { name: 'Blue Jeans 👖', description: 'Cozy blue pants worn on school dress-down days!', pronunciation: 'Jeans' },
+        { name: 'Blue Balloon 🎈', description: 'A shiny blue balloon floating with a black string!', pronunciation: 'Balloon', isSpecialBalloon: true }
+      ],
+      Yellow: [
+        { name: 'Yellow Banana 🍌', description: 'A long yellow fruit that monkeys love to peel!', pronunciation: 'Banana' },
+        { name: 'Yellow Rubber Duck 🐤', description: 'Squeak squeak! A cute yellow duck that floats in the bath.', pronunciation: 'Rubber Duck' },
+        { name: 'Yellow Lemon 🍋', description: 'A sour yellow fruit that makes refreshing lemonade!', pronunciation: 'Lemon' }
+      ],
+      Green: [
+        { name: 'Green Frog 🐸', description: 'Ribbit! A hopping green frog with big eyes!', pronunciation: 'Frog' },
+        { name: 'Green Leaf 🍃', description: 'A fresh green leaf waving on a tall school tree.', pronunciation: 'Leaf' },
+        { name: 'Green Pear 🍐', description: 'A juicy green fruit shaped like a bell.', pronunciation: 'Pear' }
+      ],
+      Purple: [
+        { name: 'Purple Grapes 🍇', description: 'A bunch of sweet, round purple grapes.', pronunciation: 'Grapes' },
+        { 
+          name: 'Purple Dress 👗', 
+          description: 'A beautiful purple dress perfect for a party!', 
+          pronunciation: 'Dress',
+          isSpecialVector: true,
+          svg: `
+            <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="dressPurpleG" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#C084FC" />
+                  <stop offset="60%" stop-color="#8B5CF6" />
+                  <stop offset="100%" stop-color="#5B21B6" />
+                </linearGradient>
+              </defs>
+              <path d="M50,38 L30,42 C15,65 18,80 22,81 C50,86 50,86 78,81 C82,65 85,65 70,42 Z" fill="url(#dressPurpleG)" stroke="#1E293B" stroke-width="2.5" />
+              <path d="M50,38 Q38,62 30,81" fill="none" stroke="#4C1D95" stroke-width="1.5" />
+              <path d="M50,38 Q50,62 50,82" fill="none" stroke="#4C1D95" stroke-width="1.5" />
+              <path d="M50,38 Q62,62 70,81" fill="none" stroke="#4C1D95" stroke-width="1.5" />
+              <path d="M38,20 Q50,26 62,20 L58,38 L42,38 Z" fill="#7C3AED" stroke="#1E293B" stroke-width="2.5" />
+              <path d="M41,38 L59,38" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M38,20 Q50,26 62,20" fill="none" stroke="#FBBF24" stroke-width="2.5" />
+              <polygon points="50,25 51.5,28 55,28 52.5,30 53.5,33 50,31.5 46.5,33 47.5,30 45,28 48.5,28" fill="#FFFFFF" />
+              <path d="M38,20 C32,18 28,24 33,28 C36,31 42,38 42,38" fill="url(#dressPurpleG)" stroke="#1E293B" stroke-width="2" />
+              <path d="M62,20 C68,18 72,24 67,28 C64,31 58,38 58,38" fill="url(#dressPurpleG)" stroke="#1E293B" stroke-width="2" />
+            </svg>`
+        },
+        { 
+          name: 'Purple Octopus 🐙', 
+          description: 'A friendly purple octopus waving all eight of its arms!', 
+          pronunciation: 'Octopus',
+          isSpecialVector: true,
+          svg: `
+            <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="octoPurpleG" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#A78BFA" />
+                  <stop offset="100%" stop-color="#6D28D9" />
+                </linearGradient>
+              </defs>
+              <path d="M35,65 Q20,70 15,60 Q10,50 18,54" fill="none" stroke="#5B21B6" stroke-width="8" stroke-linecap="round" />
+              <path d="M35,65 Q20,70 15,60 Q10,50 18,54" fill="none" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round" />
+              <path d="M65,65 Q80,70 85,60 Q90,50 82,54" fill="none" stroke="#5B21B6" stroke-width="8" stroke-linecap="round" />
+              <path d="M65,65 Q80,70 85,60 Q90,50 82,54" fill="none" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round" />
+              <path d="M40,70 Q30,85 24,78 Q18,70 28,68" fill="none" stroke="#5B21B6" stroke-width="8" stroke-linecap="round" />
+              <path d="M40,70 Q30,85 24,78 Q18,70 28,68" fill="none" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round" />
+              <path d="M60,70 Q70,85 76,78 Q82,70 72,68" fill="none" stroke="#5B21B6" stroke-width="8" stroke-linecap="round" />
+              <path d="M60,70 Q70,85 76,78 Q82,70 72,68" fill="none" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round" />
+              <path d="M45,72 Q40,92 50,92 Q60,92 55,72" fill="none" stroke="#5B21B6" stroke-width="8" stroke-linecap="round" />
+              <path d="M45,72 Q40,92 50,92 Q60,92 55,72" fill="none" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round" />
+              <ellipse cx="50" cy="45" rx="28" ry="26" fill="url(#octoPurpleG)" stroke="#1E293B" stroke-width="3" />
+              <circle cx="40" cy="40" r="7.5" fill="#FBBF24" stroke="#1E293B" stroke-width="2" />
+              <circle cx="40" cy="40" r="4.5" fill="#111827" />
+              <circle cx="38" cy="38" r="1.5" fill="#FFFFFF" />
+              <circle cx="60" cy="40" r="7.5" fill="#FBBF24" stroke="#1E293B" stroke-width="2" />
+              <circle cx="60" cy="40" r="4.5" fill="#111827" />
+              <circle cx="58" cy="38" r="1.5" fill="#FFFFFF" />
+              <circle cx="32" cy="48" r="3.5" fill="#F43F5E" opacity="0.5" />
+              <circle cx="68" cy="48" r="3.5" fill="#F43F5E" opacity="0.5" />
+              <path d="M46,48 Q50,53 54,48" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" />
+            </svg>`
+        }
+      ],
+      Pink: [
+        { name: 'Pink Flamingo 🦩', description: 'A gorgeous pink bird standing elegantly on one leg!', pronunciation: 'Flamingo' },
+        { name: 'Pink Cupcake 🧁', description: 'A delicious cake topped with fluffy pink strawberry icing!', pronunciation: 'Cupcake' },
+        { name: 'Pink Pig 🐷', description: 'Oink oink! A happy pink piglet playing in the mud!', pronunciation: 'Pig' }
+      ],
+      White: [
+        { name: 'White Cloud ☁️', description: 'A fluffy white cloud drifting lazily in the sky.', pronunciation: 'Cloud' },
+        { name: 'White Snowman ⛄', description: 'A cold, happy white snowman with a carrot nose!', pronunciation: 'Snowman' },
+        { name: 'White Milk Glass 🥛', description: 'A cold glass of fresh white milk to keep bones strong!', pronunciation: 'Milk' }
+      ],
+      Orange: [
+        { name: 'Orange Carrot 🥕', description: 'A crunchy orange veggie that helps rabbits see in the dark!', pronunciation: 'Carrot' },
+        { name: 'Orange Fox 🦊', description: 'A smart, furry orange fox with a bushy white-tipped tail.', pronunciation: 'Fox' },
+        { name: 'Orange Fruit 🍊', description: 'A round, sweet orange fruit packed with sunshine juice!', pronunciation: 'Orange' }
+      ]
+    };
+
+    const COLORS_LIST = [
+      { name: 'Red', hex: '#EF4444', emoji: '🔴', soundText: 'Red' },
+      { name: 'Blue', hex: '#3B82F6', emoji: '🔵', soundText: 'Blue' },
+      { name: 'Yellow', hex: '#FBBF24', emoji: '🟡', soundText: 'Yellow' },
+      { name: 'Green', hex: '#10B981', emoji: '🟢', soundText: 'Green' },
+      { name: 'Purple', hex: '#8B5CF6', emoji: '🟣', soundText: 'Purple' },
+      { name: 'Pink', hex: '#EC4899', emoji: '🌸', soundText: 'Pink' },
+      { name: 'White', hex: '#FFFFFF', emoji: '⚪', soundText: 'White' },
+      { name: 'Orange', hex: '#F97316', emoji: '🟠', soundText: 'Orange' }
+    ];
+
+    // --- DOM ELEMENT REFERENCES ---
+    const screenHub = document.getElementById('screen-hub');
+    const screenSupplies = document.getElementById('screen-supplies');
+    const screenColors = document.getElementById('screen-colors');
+    const screenFinished = document.getElementById('screen-finished');
+
+    const btnHomeHub = document.getElementById('btn-home-hub');
+    const modeStatusContainer = document.getElementById('mode-status-container');
+    const modeTitleText = document.getElementById('mode-title-text');
+    const scoreText = document.getElementById('score-text');
+    const btnMute = document.getElementById('btn-mute');
+    const iconVolumeOn = document.getElementById('icon-volume-on');
+    const iconVolumeMuted = document.getElementById('icon-volume-muted');
+
+    // Supplies Game DOM References
+    const supplyProgressTag = document.getElementById('supply-progress-tag');
+    const supplyBgGlow = document.getElementById('supply-bg-glow');
+    const supplySvgHolder = document.getElementById('supply-svg-holder');
+    const supplyNameHeading = document.getElementById('supply-name-heading');
+    const supplyCluePara = document.getElementById('supply-clue-para');
+    const btnSupplyListen = document.getElementById('btn-supply-listen');
+    const btnSupplyAnimate = document.getElementById('btn-supply-animate');
+    const btnSupplyNext = document.getElementById('btn-supply-next');
+
+    // Colors Lab DOM References
+    const paintJarsContainer = document.getElementById('paint-jars-container');
+    const selectedColorTag = document.getElementById('selected-color-tag');
+    const colorViewerBg = document.getElementById('color-viewer-bg');
+    const colorObjectVisualHolder = document.getElementById('color-object-visual-holder');
+    const colorObjectName = document.getElementById('color-object-name');
+    const colorObjectDesc = document.getElementById('color-object-desc');
+    const btnColorListen = document.getElementById('btn-color-listen');
+    const btnColorObjectSpeak = document.getElementById('btn-color-object-speak');
+    const btnColorNext = document.getElementById('btn-color-next');
+
+    // Replay / Finish DOM References
+    const finalStarsText = document.getElementById('final-stars-text');
+    const btnReplay = document.getElementById('btn-replay');
+
+    // --- SCREEN NAVIGATION CONTROLLER ---
+    function setScreen(targetState) {
+      gameState = targetState;
+      // Hide all
+      screenHub.classList.add('hidden');
+      screenSupplies.classList.add('hidden');
+      screenColors.classList.add('hidden');
+      screenFinished.classList.add('hidden');
+      modeStatusContainer.classList.add('hidden');
+
+      if (targetState === 'hub') {
+        screenHub.classList.remove('hidden');
+      } else if (targetState === 'object_hunt') {
+        screenSupplies.classList.remove('hidden');
+        modeStatusContainer.classList.remove('hidden');
+        modeTitleText.innerText = '🎒 School Supplies Tour';
+        modeTitleText.className = "text-sm font-black text-indigo-600";
+        updateSuppliesUI();
+      } else if (targetState === 'colors_rainbow') {
+        screenColors.classList.remove('hidden');
+        modeStatusContainer.classList.remove('hidden');
+        modeTitleText.innerText = '🌈 Color Rainbow Lab';
+        modeTitleText.className = "text-sm font-black text-rose-600";
+        updateColorsUI();
+      } else if (targetState === 'finished') {
+        screenFinished.classList.remove('hidden');
+        finalStarsText.innerText = `✨ ${score} Stars ✨`;
+      }
+      
+      scoreText.innerText = `${score} Stars`;
+    }
+
+    // --- LAUNCH GAME ACTIONS ---
+    function startObjectHunt() {
+      score = 0;
+      supplyIndex = 0;
+      setScreen('object_hunt');
+      
+      // Voiceover triggers strictly upon starting the Supplies Tour
+      const supply = VOCABULARY[0];
+      if (supply) {
+        speakText(`Show me. ${supply.pronunciation}`);
+      }
+    }
+
+    function startColorsRainbow() {
+      score = 0;
+      selectedExplorerColor = 'Red';
+      colorItemIndex = 0;
+      setScreen('colors_rainbow');
+      
+      // Select the Red paint jar by default visually
+      setTimeout(() => {
+        const defaultJar = document.querySelector('.btn-jar[data-color="Red"]');
+        if (defaultJar) {
+          document.querySelectorAll('.btn-jar').forEach(b => b.classList.remove('bg-slate-900', 'text-white', 'scale-110', 'border-yellow-400', 'shadow-md'));
+          defaultJar.classList.add('bg-slate-900', 'text-white', 'scale-110', 'border-yellow-400', 'shadow-md');
+        }
+      }, 50);
+    }
+
+    // --- INITIALIZE COLORS JARS ---
+    function renderPaintJars() {
+      paintJarsContainer.innerHTML = '';
+      COLORS_LIST.forEach(colorObj => {
+        const jarBtn = document.createElement('button');
+        jarBtn.className = "btn-jar flex flex-col items-center justify-center p-3 rounded-2xl border-4 border-transparent bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all";
+        jarBtn.setAttribute('data-color', colorObj.name);
+        jarBtn.innerHTML = `
+          <span class="text-3xl animate-bounce" style="animation-delay: ${Math.random()}s">${colorObj.emoji}</span>
+          <span class="text-[11px] font-black mt-1">${colorObj.name}</span>
+        `;
+        jarBtn.onclick = () => {
+          document.querySelectorAll('.btn-jar').forEach(b => b.classList.remove('bg-slate-900', 'text-white', 'scale-110', 'border-yellow-400', 'shadow-md'));
+          jarBtn.classList.add('bg-slate-900', 'text-white', 'scale-110', 'border-yellow-400', 'shadow-md');
+          handleColorExplorerClick(colorObj);
+        };
+        paintJarsContainer.appendChild(jarBtn);
+      });
+    }
+
+    // --- GAMEPLAY MECHANICS: SCHOOL SUPPLIES TOUR ---
+    function updateSuppliesUI() {
+      const currentSupply = VOCABULARY[supplyIndex];
+      supplyProgressTag.innerText = `Item ${supplyIndex + 1} of ${VOCABULARY.length}`;
+      supplyBgGlow.style.backgroundColor = currentSupply.colorHex;
+      supplySvgHolder.innerHTML = currentSupply.svg;
+      supplyNameHeading.innerText = currentSupply.name;
+      supplyCluePara.innerText = currentSupply.clue;
+    }
+
+    btnSupplyListen.onclick = () => {
+      const currentSupply = VOCABULARY[supplyIndex];
+      speakText(currentSupply.pronunciation);
+    };
+
+    btnSupplyAnimate.onclick = () => {
+      const svgElement = supplySvgHolder.querySelector('svg');
+      if (svgElement) {
+        svgElement.classList.add('anim-jump-custom');
+        playPopSound(); // Strictly plays sound effect only, no speech!
+        setTimeout(() => {
+          svgElement.classList.remove('anim-jump-custom');
+        }, 1000);
+      }
+    };
+
+    btnSupplyNext.onclick = () => {
+      playPopSound();
+      if (supplyIndex < VOCABULARY.length - 1) {
+        supplyIndex++;
+        score += 10;
+        updateSuppliesUI();
+        scoreText.innerText = `${score} Stars`;
+      } else {
+        setScreen('finished');
+        speakText("Wonderful job! You explored all supplies!");
+      }
+    };
+
+    // --- GAMEPLAY MECHANICS: COLOR RAINBOW LAB ---
+    function updateColorsUI() {
+      const currentList = COLOR_OBJECTS_DATABASE[selectedExplorerColor] || [];
+      const currentItem = currentList[colorItemIndex];
+      selectedColorTag.innerText = `Selected Color: ${selectedExplorerColor}`;
+      
+      const activeColorObj = COLORS_LIST.find(c => c.name === selectedExplorerColor);
+      colorViewerBg.style.backgroundColor = activeColorObj ? activeColorObj.hex : '#EF4444';
+
+      if (currentItem) {
+        if (currentItem.isSpecialBalloon) {
+          // Blue Balloon SVG string
+          colorObjectVisualHolder.innerHTML = `
+            <svg class="w-44 h-44 drop-shadow-xl animate-bounce" viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="balloonBlueG" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#60A5FA" />
+                  <stop offset="100%" stop-color="#1D4ED8" />
+                </linearGradient>
+              </defs>
+              <path d="M50,65 Q45,75 55,80 T50,95" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round" />
+              <ellipse cx="50" cy="38" rx="26" ry="30" fill="url(#balloonBlueG)" stroke="#1E293B" stroke-width="3" />
+              <polygon points="46,68 54,68 50,62" fill="#1D4ED8" stroke="#1E293B" stroke-width="2.5" />
+              <ellipse cx="40" cy="24" rx="6" ry="10" fill="#FFFFFF" opacity="0.4" transform="rotate(-15 40 24)" />
+            </svg>`;
+        } else if (currentItem.isSpecialVector) {
+          // Render SVG Vector direct
+          colorObjectVisualHolder.innerHTML = currentItem.svg;
+        } else {
+          // Emoji Representation
+          const emoji = currentItem.name.split(' ').pop();
+          colorObjectVisualHolder.innerHTML = `<div class="text-[120px] leading-none">${emoji}</div>`;
+        }
+        colorObjectName.innerText = currentItem.name;
+        colorObjectDesc.innerText = currentItem.description;
+      }
+    }
+
+    function handleColorExplorerClick(colorObj) {
+      selectedExplorerColor = colorObj.name;
+      colorItemIndex = 0;
+      speakText(selectedExplorerColor); // Speaks the color name
+      updateColorsUI();
+    }
+
+    btnColorListen.onclick = () => {
+      speakText(selectedExplorerColor); // Pronounces only the color name
+    };
+
+    btnColorObjectSpeak.onclick = () => {
+      const currentList = COLOR_OBJECTS_DATABASE[selectedExplorerColor] || [];
+      const currentItem = currentList[colorItemIndex];
+      if (currentItem) {
+        speakText(currentItem.pronunciation); // Pronounces only object name
+      }
+    };
+
+    btnColorNext.onclick = () => {
+      playPopSound();
+      speakText(selectedExplorerColor); // Speak ONLY color name on next color item
+      const currentList = COLOR_OBJECTS_DATABASE[selectedExplorerColor] || [];
+      if (currentList.length > 0) {
+        colorItemIndex = (colorItemIndex + 1) % currentList.length;
+        updateColorsUI();
+      }
+    };
+
+    // --- SOUND MUTING BUTTON ---
+    btnMute.onclick = () => {
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) {
+        iconVolumeOn.classList.remove('hidden');
+        iconVolumeMuted.classList.add('hidden');
+        speakText("Volume On!");
+      } else {
+        iconVolumeOn.classList.add('hidden');
+        iconVolumeMuted.classList.remove('hidden');
+        window.speechSynthesis.cancel();
+      }
+    };
+
+    // --- HUB MODE STARTERS ---
+    document.getElementById('btn-start-supplies').onclick = () => {
+      startObjectHunt();
+    };
+
+    document.getElementById('btn-start-colors').onclick = () => {
+      startColorsRainbow();
+    };
+
+    document.querySelectorAll('.btn-to-hub').forEach(btn => {
+      btn.onclick = () => {
+        setScreen('hub');
+      };
+    });
+
+    btnHomeHub.onclick = () => {
+      setScreen('hub');
+    };
+
+    btnReplay.onclick = () => {
+      startObjectHunt();
+    };
+
+    // Render jars initially
+    renderPaintJars();
+    // Default Home view
+    setScreen('hub');
+  </script>
+</body>
+</html>
